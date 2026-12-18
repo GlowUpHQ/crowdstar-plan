@@ -694,7 +694,7 @@ body::before{animation:none}
 #tpop[hidden]{display:none}#tpop b{display:block;font-size:14.5px;font-weight:700;white-space:pre-line}#tpop span{display:block;margin-top:3px;font-weight:700;color:color-mix(in srgb,var(--c,#d2ff00) 75%,#fff)}#tpop p{margin:5px 0 0;color:#bcc1bd;white-space:pre-line}
 [data-pt]{cursor:pointer}[data-pt]:focus-visible{outline:2px solid #d2ff00;outline-offset:1px}
 
-.wrap{padding-bottom:40px}.top{justify-content:space-between}.sync{display:inline!important;font-size:12.5px;color:var(--mute);background:none;border:0}.eyb{margin:0 0 4px!important;color:var(--or)!important;font-weight:800;font-size:12px!important;letter-spacing:.12em;text-transform:uppercase}.pht{flex:1}
+.wrap{padding-bottom:40px}.top{justify-content:space-between}.sync{display:inline!important;font-size:12.5px;color:var(--mute);background:none;border:0}.eyb{margin:0 0 4px!important;color:var(--or)!important;font-weight:800;font-size:12px!important;letter-spacing:.12em;text-transform:uppercase}.pht{flex:1}.pname{flex:1;min-width:0;width:100%;font:inherit;font-stretch:inherit;text-transform:inherit;color:inherit;background:none;border:1px solid transparent;border-radius:9px;padding:3px 8px;margin-left:-6px;outline:0}.pname:hover{border-color:rgba(255,255,255,.16)}.pname:focus{border-color:#d2ff00;background:#0f1111}
 .gate{min-height:100vh;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center}.gate h2{margin:14px 0 0;font:900 26px/1.1 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase}.gate p{margin:0;color:var(--mute);font-size:15px}.gate form{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}.gate input{width:200px;min-height:46px;border-radius:12px;border:1px solid rgba(210,255,0,.45);background:#0f1111;padding:0 14px;font-size:17px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-align:center;outline:0}.gate input:focus{border-color:#d2ff00}.gate .go{min-height:46px}.gate .gerr{color:#ff8fa9}</style></head><body><div id="app"></div><script>window.CS_API="https://script.google.com/macros/s/AKfycbz0Jx6Mr_A12r8FCHjJ8chZ4j0AUvtXBYeb218PWOKKECPCmbA62zy86farV7Rap3Oh/exec";(()=>{
 /*CLIENTLINK rules: the only things a client link can see or change*/
 const CK=(()=>{
@@ -708,14 +708,15 @@ const CK=(()=>{
  const rec=(c,r)=>{if(!r||typeof r!=='object'||!ID.test(r.id))return null;const o={id:r.id};for(const f in F[c]){const raw=f==='d'?!!r.d:f==='on'?(r.on||null):nz(r[f]),v=F[c][f](raw);if(v===undefined)return null;o[f]=v}
   if(c==='cl'){const x={};for(const k in r.x||{})if(ID.test(k)){const v=str(String(nz(r.x[k])),400);if(v===undefined)return null;if(v)x[k]=v}if(Object.keys(x).length)o.x=x}return o};
  /* board project -> the trimmed copy a client may see. Owners, contacts, notes, cards and ids of board tasks never leave */
- function pub(p,client){const tl=p.tl||{},d={id:p.id,name:String(p.name||''),desc:String(p.desc||''),c:p.c||'#d2ff00',ca:p.ca||null,type:p.type==='festival'?'festival':'venue',client:client||'',phd:{},cl:[],clc:[],tl:{ld:tl.ld||null,cap:String(nz(tl.cap)),w:{},std:1,lanes:[],blk:[],lb:{}}};
+ function pub(p,client){const tl=p.tl||{},d={id:p.id,name:String(p.name||''),desc:String(p.desc||''),c:p.c||'#d2ff00',ca:p.ca||null,type:p.type==='festival'?'festival':'venue',client:client||'',phd:{},cl:[],clc:[],tl:{ld:tl.ld||null,sd:tl.sd||null,cap:String(nz(tl.cap)),w:{},std:1,lanes:[],blk:[],lb:{}}};
   for(const n of [1,2,3,4,5]){const q=(p.phd||{})[n];if(q&&(q.a||q.b))d.phd[n]={a:q.a||null,b:q.b||null}}
   for(const c of ['cl','clc','lanes','blk'])for(const r of (c==='cl'||c==='clc'?p[c]:tl[c])||[]){const o=rec(c,c==='cl'?{...r,c:String(nz(r.c)),ph:+r.ph||''}:r);if(o)list(d,c).push(o)}
   for(const l in tl.lb||{})for(const w in tl.lb[l]){const v=tl.lb[l][w];if(v&&ID.test(l)&&DT.test(w))(d.tl.lb[l]||(d.tl.lb[l]={}))[w]=String(v)}
   return d}
  /* validate one edit. Anything not on the list is refused */
  function clean(op){if(!op||typeof op.p!=='string'||op.p.length>120)return null;const s=op.p.split('/'),c=s[0];
-  if(op.p==='tl/ld'){const v=date(op.n);return v===undefined?null:{p:op.p,n:v}}
+  if(op.p==='name'){const v=str(op.n,80);return v&&v.trim()?{p:op.p,n:v}:null}
+  if(op.p==='tl/ld'||op.p==='tl/sd'){const v=date(op.n);return v===undefined?null:{p:op.p,n:v}}
   if(op.p==='tl/cap'){const v=str(op.n,20);return v===undefined?null:{p:op.p,n:v}}
   if(c==='phd'&&s.length===3&&/^[1-5]$/.test(s[1])&&/^[ab]$/.test(s[2])){const v=date(op.n);return v===undefined?null:{p:op.p,n:v}}
   if(c==='lb'&&s.length===3&&ID.test(s[1])&&DT.test(s[2])){const v=str(op.n,20);return v===undefined?null:{p:op.p,n:v}}
@@ -726,7 +727,8 @@ const CK=(()=>{
   return null}
  /* apply a validated edit. Returns the edit that undoes it, or null if nothing changed */
  function apply(d,op){const s=op.p.split('/'),c=s[0],tl=d.tl||(d.tl={}),same=(a,b)=>JSON.stringify(nz(a))===JSON.stringify(nz(b));let o;
-  if(c==='tl'){o=nz(tl[s[1]]);if(same(o,op.n))return null;tl[s[1]]=op.n;return {p:op.p,n:s[1]==='ld'?o||null:String(o)}}
+  if(c==='name'){o=String(d.name||'');if(o===op.n)return null;d.name=op.n;return {p:op.p,n:o}}
+  if(c==='tl'){o=nz(tl[s[1]]);if(same(o,op.n))return null;tl[s[1]]=op.n;return {p:op.p,n:s[1]!=='cap'?o||null:String(o)}}
   if(c==='phd'){const P=d.phd||(d.phd={}),q=P[s[1]]||(P[s[1]]={});o=q[s[2]]||null;if(same(o,op.n))return null;q[s[2]]=op.n;if(!q.a&&!q.b)delete P[s[1]];return {p:op.p,n:o}}
   if(c==='lb'){if(!list(d,'lanes').some(l=>l.id===s[1]))return null;const L=tl.lb||(tl.lb={}),q=L[s[1]]||(L[s[1]]={});o=String(nz(q[s[2]]));if(o===op.n)return null;if(op.n)q[s[2]]=op.n;else delete q[s[2]];return {p:op.p,n:o}}
   const L=list(d,c),i=L.findIndex(r=>r.id===s[1]);
@@ -737,7 +739,7 @@ const CK=(()=>{
   o=r[s[2]];if(s[2]==='d')o=!!o;if(same(o,op.n))return null;r[s[2]]=op.n;return {p:op.p,n:s[2]==='on'?o||null:nz(o)}}
  /* what changed between two trimmed copies, as edits */
  function diff(a,b){const ops=[],J=v=>JSON.stringify(nz(v)),q=(p,x,y)=>{if(J(x)!==J(y))ops.push({p,n:y})};
-  q('tl/ld',a.tl.ld||null,b.tl.ld||null);q('tl/cap',String(nz(a.tl.cap)),String(nz(b.tl.cap)));
+  if(String(b.name||'').trim())q('name',a.name||'',b.name);q('tl/ld',a.tl.ld||null,b.tl.ld||null);q('tl/sd',a.tl.sd||null,b.tl.sd||null);q('tl/cap',String(nz(a.tl.cap)),String(nz(b.tl.cap)));
   for(const n of [1,2,3,4,5])for(const e of ['a','b'])q(`phd/${n}/${e}`,((a.phd||{})[n]||{})[e]||null,((b.phd||{})[n]||{})[e]||null);
   for(const c of ['lanes','clc','cl','blk']){const A=new Map(list(a,c).map(r=>[r.id,r])),B=list(b,c),ids=new Set(B.map(r=>r.id));
    B.forEach((r,i)=>{const o=A.get(r.id);if(!o){ops.push({p:`${c}/${r.id}`,n:rec(c,r)||r,i});return}
@@ -749,7 +751,7 @@ const CK=(()=>{
   return ops}
  /* plain-English line for the change log. d is the copy before the edit */
  function label(d,op){const s=op.p.split('/'),c=s[0],q=v=>'“'+String(v||'').slice(0,80)+'”',sh=v=>v===''||v===null||v===undefined?'blank':String(v).slice(0,80),ln=id=>(list(d,'lanes').find(l=>l.id===id)||{}).n||'No type';
-  if(op.p==='tl/ld')return 'Launch date → '+sh(op.n);if(op.p==='tl/cap')return 'Max budget → '+sh(op.n);
+  if(op.p==='name')return `Renamed project ${q(d.name)} → ${q(op.n)}`;if(op.p==='tl/sd')return 'Timeline start → '+(op.n||'automatic');if(op.p==='tl/ld')return 'Launch date → '+sh(op.n);if(op.p==='tl/cap')return 'Max budget → '+sh(op.n);
   if(c==='phd')return `Phase ${s[1]} ${s[2]==='a'?'start':'end'} → ${sh(op.n)}`;if(c==='lb')return `${ln(s[1])} budget, w/c ${s[2]} → £${op.n||0}`;
   const r=list(d,c).find(x=>x.id===s[1])||{},W={cl:'task',clc:'column',lanes:'section',blk:'timeline item'}[c],nm=r.t||r.n&&c!=='cl'&&r.n||'untitled';
   if(s.length===2)return op.n===null?`Deleted ${W} ${q(nm)}`:`Added ${W} ${op.n.t||op.n.n?q(op.n.t||op.n.n):''}`.trim();
@@ -787,7 +789,7 @@ const money=v=>'£'+(Math.round(v*100)/100).toLocaleString('en-GB',{minimumFract
 const num=v=>{const n=parseFloat(String(v??'').replace(/[£,\s]/g,''));return isFinite(n)?n:0};
 const dShort=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 const dDiff=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
-function pWeeks(p){const tl=p.tl;if(!tl||!tl.ld)return [];const ca=p.ca?new Date(p.ca).toLocaleDateString('en-CA'):T0;let w=mon(ca<T0?ca:T0);const end=mon(tl.ld),out=[];while(w<=end&&out.length<104){out.push(w);w=day(7,w)}if(!out.length)out.push(end);return out}
+function pWeeks(p){const tl=p.tl;if(!tl||!tl.ld)return [];const ca=p.ca?new Date(p.ca).toLocaleDateString('en-CA'):T0;const end=mon(tl.ld),out=[],far=day(-7*103,end);let w=mon(tl.sd||(ca<T0?ca:T0));if(w>end)w=end;if(w<far)w=far;while(w<=end&&out.length<104){out.push(w);w=day(7,w)}if(!out.length)out.push(end);return out}
 function pCk(p){const W=new Set(pWeeks(p)),L=new Set((p.tl.lanes||[]).map(l=>l.id)),wk={},wi={},uns={};let none=0;
  for(const r of p.cl||[]){if(!p.tabs.includes('check'))continue;const c=num(r.c),w=r.on?mon(r.on):null,inL=r.k&&L.has(r.k),inW=w&&W.has(w);
   if(inL&&inW){const q=wi[r.k]||(wi[r.k]={});(q[w]||(q[w]=[])).push({t:r.t||'Untitled task',c,d:r.d,on:r.on,n:r.n,ph:r.ph})}
@@ -835,6 +837,7 @@ function pClSorted(p){const LI=new Map((p.tl&&p.tl.lanes||[]).map((l,i)=>[l.id,i
 function pCalCur(k){
  if(k==='pjnld')return pEdit&&pEdit.tmp?pEdit.tmp.ld:null;
  if(k==='pjld'){const P=pEdit&&pEdit.k==='proj'?proj(pEdit.pid):proj(curP);return P?P.tl.ld:null}
+ if(k==='pjsd'){const P=proj(curP);return P?P.tl.sd||null:null}
  if(k==='pjon'){const P=pEdit&&proj(pEdit.pid),c=P&&P.cards.find(x=>x.id===pEdit.cid);return c?c.on:null}
  if(k.startsWith('pjcl:')){const P=proj(curP),r=P&&P.cl.find(x=>x.id===k.slice(5));return r?r.on:null}
  if(k.startsWith('pjph:')){const P=proj(curP),[,n,e]=k.split(':'),d=P&&(P.phd||{})[n]||{};return d[e]||(e==='b'?d.a:null)||null}
@@ -844,6 +847,7 @@ function pCalSet(k,v){
  v=v||null;
  if(k==='pjnld'){if(pEdit&&pEdit.tmp)pEdit.tmp.ld=v;return}
  if(k==='pjld'){const P=pEdit&&pEdit.k==='proj'?proj(pEdit.pid):proj(curP);if(P){P.tl.ld=v;save()}return}
+ if(k==='pjsd'){const P=proj(curP);if(P){if(v&&P.tl.ld&&v>P.tl.ld){say('The timeline has to start before the '+ldLbl(P).toLowerCase());return}P.tl.sd=v;delete pTlX[P.id];save()}return}
  if(k==='pjon'){const P=pEdit&&proj(pEdit.pid),c=P&&P.cards.find(x=>x.id===pEdit.cid);if(c)c.on=v;return}
  if(k.startsWith('pjcl:')){const P=proj(curP),r=P&&P.cl.find(x=>x.id===k.slice(5));if(r){r.on=v;save()}}
  if(k.startsWith('pjph:')){const P=proj(curP);if(!P)return;const [,n,e]=k.split(':'),o=P.phd||(P.phd={}),d=o[n]||(o[n]={});d[e]=v;if(d.a&&d.b&&d.b<d.a){if(e==='a')d.b=d.a;else d.a=d.b}save()}
@@ -879,6 +883,7 @@ function ptl(p){
  const over=cap&&s.grand>cap;
  return `<div class="tlbar">
  <div class="tlc"><small>${esc(ldLbl(p))}</small>${ro?`<b>${fmt(tl.ld)}</b>`:ldPill(tl.ld,'pjld','Pick date')}</div>
+ <div class="tlc"><small>Timeline starts</small>${ro?`<b>${fmt(tl.sd||W[0])}</b>`:ldPill(tl.sd,'pjsd',fmt(W[0]))}</div>
  <div class="tlc"><small>Countdown</small><b>${dl>0?dl+' day'+(dl===1?'':'s'):dl===0?'Today':'Passed'}</b><span>${s.left} week${s.left===1?'':'s'} to go</span></div>
  <div class="tlc hi"><small>Total budget</small><b>${money(s.grand)}</b><span>${cap?(over?`<em class="ov2">${money(s.grand-cap)} over</em> the`:money(cap-s.grand)+' left of')+' '+money(cap)+' max':'No max set'}</span></div>
  <div class="tlc"><small>Max budget</small><span class="capi">£<input id="tlcap" data-pf="cap" inputmode="decimal" value="${esc(tl.cap||'')}" placeholder="Optional" autocomplete="off"${ro?' readonly':''}></span></div>
@@ -928,7 +933,7 @@ function pClose(){pSync();if(pEdit&&pEdit.k==='blk'){const p=proj(pEdit.pid);if(
 const pStats=p=>{const hb=p.tabs.includes('board'),hc=p.tabs.includes('check'),n=(hb?p.cards.length:0)+(hc?p.cl.length:0),d=(hb?p.cards.filter(c=>pDone(p,c)).length:0)+(hc?p.cl.filter(r=>r.d).length:0);return {n,d,o:n-d,pc:n?Math.round(d/n*100):0}};
 const pDone=(p,c)=>p.cols.length>1&&c.col===pLast(p);
 const pLast=p=>p.cols.length?p.cols[p.cols.length-1].id:null;
-let T0=day(),T1=day(1),S={projects:[]},curP=null,pEdit=null,cal=null,calIn=false,popIn=false,pNoSync=false,ro=false,toast=null,toastT=null,tab='tl',pDel=false;
+let T0=day(),T1=day(1),S={projects:[]},curP=null,pEdit=null,cal=null,calIn=false,popIn=false,pNoSync=false,ro=false,toast=null,toastT=null,tab='check',pDel=false;
 const ui=document.getElementById('app'),proj=id=>S.projects.find(p=>p.id===id),sfx=()=>{},filter=null,q='';
 const say=(m,u)=>{toast={m,u};clearTimeout(toastT);toastT=setTimeout(()=>{toast=null;render()},6000);render()};
 /* ---- talking to the server: edits go up, the one project comes back ---- */
@@ -943,7 +948,7 @@ function take(doc){/* server copy + anything typed since = what we show */
  const p=copy(doc);for(const o of queue){const c=CK.clean(o);if(c)CK.apply(p,c)}
  sent=CK.pub(p,p.client);const old=proj(curP);if(old&&JSON.stringify(CK.pub(old,old.client))===JSON.stringify(sent))return;
  if(uiBusy()&&old){late=p;return}late=null;put(p)}
-let late=null;function put(p){p.tabs=['tl','check'];p.cards=[];p.cols=[];S.projects=[p];curP=p.id;document.title=p.name+' · Crowdstar plan';pTlInit(p);render()}
+let late=null,lastName='';function put(p){lastName=p.name;p.tabs=['tl','check'];p.cards=[];p.cols=[];S.projects=[p];curP=p.id;document.title=p.name+' · Crowdstar plan';pTlInit(p);render()}
 setInterval(()=>{if(late&&!uiBusy()&&!queue.length&&!flight){const p=late;late=null;put(p)}},600);
 let sT=null;function save(){const p=proj(curP);if(!p||ro)return;const now=CK.pub(p,p.client),ops=CK.diff(sent,now);if(!ops.length)return;sent=now;late=null;for(const o of ops){const i=queue.findIndex(x=>x.p===o.p&&o.p.split('/').length>2);if(i>=0)queue.splice(i,1);queue.push(o)}setState('Saving…');clearTimeout(sT);sT=setTimeout(send,600)}
 const pSaveSoon=()=>{clearTimeout(tm);tm=setTimeout(save,700)};
@@ -968,8 +973,8 @@ function render(){
  const ae=document.activeElement,fid=ae&&ae.id,sel=fid&&ae.selectionStart!=null?[ae.selectionStart,ae.selectionEnd]:null;
  const d=p.cl.filter(r=>r.d).length;
  ui.innerHTML=`<div class="wrap"><header class="top">${LOGO}<span class="sync" aria-live="polite">${esc(state)}</span></header>
- <div class="phead" style="--c:${hex(p.c)}"><div class="pht">${p.client?`<p class="eyb">${esc(p.client)}</p>`:''}<h2><i class="dot" style="--c:${hex(p.c)}"></i>${esc(p.name)}</h2>${p.desc?`<p>${esc(p.desc)}</p>`:''}</div></div>
- <div class="ptabs"><div class="seg"><button class="${tab==='tl'?'on':''}" data-a="pjtab" data-v="tl">Timeline</button><button class="${tab==='check'?'on':''}" data-a="pjtab" data-v="check">Checklist <small>${d}/${p.cl.length}</small></button></div></div>
+ <div class="phead" style="--c:${hex(p.c)}"><div class="pht">${p.client?`<p class="eyb">${esc(p.client)}</p>`:''}<h2><i class="dot" style="--c:${hex(p.c)}"></i><input id="pname" class="pname" data-pf="pname" value="${esc(p.name)}" maxlength="80" autocomplete="off" aria-label="Project name"></h2>${p.desc?`<p>${esc(p.desc)}</p>`:''}</div></div>
+ <div class="ptabs"><div class="seg"><button class="${tab==='check'?'on':''}" data-a="pjtab" data-v="check">Checklist <small>${d}/${p.cl.length}</small></button><button class="${tab==='tl'?'on':''}" data-a="pjtab" data-v="tl">Timeline</button></div></div>
  ${tab==='tl'?ptl(p):pcheck(p)}</div>${pEdit?pBlkSheet():''}${cal?calHTML():''}${toast?`<div class="toast" role="status">${esc(toast.m)}${toast.u?'<button data-a="undo">Undo</button>':''}</div>`:''}`;
  if(fid){const el=document.getElementById(fid);if(el&&el!==document.activeElement){el.focus({preventScroll:true});if(sel&&el.setSelectionRange)try{el.setSelectionRange(sel[0],sel[1])}catch(e){}}}
  popIn=false;calIn=false;pTlAfter()}
@@ -997,7 +1002,8 @@ ui.addEventListener('click',ev=>{const el=ev.target.closest('[data-a]');if(!el||
 ui.addEventListener('submit',ev=>{ev.preventDefault();if(ev.target.id==='gf'){pass=ui.querySelector('#gp').value.trim();if(!pass)return;err='';gate='load';render();load();return}
  if(ev.target.id==='pje'){const b=pSync();if(b&&!b.t){ui.querySelector('#pbt')?.focus();return}pEdit=null;render();save()}});
 ui.addEventListener('input',ev=>{const el=ev.target,pf=el.dataset.pf,p=proj(curP);if(!pf||!p)return;const v=el.value;
- if(pf==='clc'){const c=(p.clc||[]).find(x=>x.id===el.dataset.r);if(c){c.n=v.slice(0,80);ui.querySelectorAll('[data-pf=clc][data-r="'+c.id+'"]').forEach(x=>{if(x!==el)x.value=v})}}
+ if(pf==='pname')p.name=v.slice(0,80);
+ else if(pf==='clc'){const c=(p.clc||[]).find(x=>x.id===el.dataset.r);if(c){c.n=v.slice(0,80);ui.querySelectorAll('[data-pf=clc][data-r="'+c.id+'"]').forEach(x=>{if(x!==el)x.value=v})}}
  else if(pf==='lane'){const l=p.tl.lanes.find(x=>x.id===el.dataset.r);if(l)l.n=v.slice(0,80)}
  else if(pf==='cap'){p.tl.cap=v.slice(0,20);render()}
  else if(pf==='lb'){const o=p.tl.lb||(p.tl.lb={}),w=o[el.dataset.r]||(o[el.dataset.r]={});w[el.dataset.wk]=v.slice(0,20);render()}
@@ -1005,7 +1011,7 @@ ui.addEventListener('input',ev=>{const el=ev.target,pf=el.dataset.pf,p=proj(curP
   if(el.tagName==='SELECT'){if(f==='ph')r.ph=+v||'';else if(f==='k')r.k=v;render();save();return}
   if(f.startsWith('x:'))(r.x||(r.x={}))[f.slice(2)]=v.slice(0,400);else if(f==='t'||f==='n'||f==='c')r[f]=v.slice(0,{t:400,n:4000,c:20}[f]);if(f==='c')pClTot(p)}
  pSaveSoon()});
-ui.addEventListener('change',ev=>{if(ev.target.dataset.pf){clearTimeout(tm);save()}});
+ui.addEventListener('change',ev=>{const t=ev.target;if(t.id==='pname'&&!t.value.trim()&&sent){const p=proj(curP);p.name=lastName;t.value=lastName;say('The project needs a name')}if(t.dataset.pf){clearTimeout(tm);save()}if(t.id==='pname'){lastName=proj(curP).name;document.title=lastName+' · Crowdstar plan'}});
 ui.addEventListener('scroll',ev=>{const t=ev.target;if(t.classList&&t.classList.contains('tlx')&&curP)pTlX[curP]=t.scrollLeft},true);
 document.addEventListener('keydown',ev=>{if(ev.key!=='Escape')return;if(cal){cal=null;render()}else if(pEdit)pClose()});
 setInterval(()=>{if(day()!==T0){T0=day();T1=day(1);if(!uiBusy())render()}},60000);
