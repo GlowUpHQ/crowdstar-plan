@@ -778,7 +778,7 @@ const CK=(()=>{
  function label(d,op){const s=op.p.split('/'),c=s[0],q=v=>'“'+String(v||'').slice(0,80)+'”',sh=v=>v===''||v===null||v===undefined?'blank':String(v).slice(0,80),ln=id=>(list(d,'lanes').concat(list(d,'dl')).find(l=>l.id===id)||{}).n||'No type';
   if(op.p==='name')return `Renamed project ${q(d.name)} → ${q(op.n)}`;if(op.p==='tl/sd')return 'Timeline start → '+(op.n||'automatic');if(op.p==='tl/ld')return 'Launch date → '+sh(op.n);if(op.p==='tl/cap')return 'Max budget → '+sh(op.n);
   if(c==='phd')return `Phase ${s[1]} ${s[2]==='a'?'start':'end'} → ${sh(op.n)}`;if(c==='lb')return `${ln(s[1])} budget, w/c ${s[2]} → £${op.n||0}`;
-  const r=list(d,c).find(x=>x.id===s[1])||{},W={cl:'task',clc:'column',lanes:'section',blk:'timeline item',brands:'brand',dl:'ad row',dblk:'digital timeline item'}[c],nm=r.t||r.n&&c!=='cl'&&r.n||'untitled';
+  const r=list(d,c).find(x=>x.id===s[1])||{},W={cl:'task',clc:'column',lanes:'section',blk:'timeline item',brands:'brand',dl:'ad row',dblk:'ad spend budget item'}[c],nm=r.t||r.n&&c!=='cl'&&r.n||'untitled';
   if(s.length===2)return op.n===null?`Deleted ${W} ${q(nm)}`:`Added ${W} ${op.n.t||op.n.n?q(op.n.t||op.n.n):''}`.trim();
   if(s.length===4)return `${q(nm)} ${(list(d,'clc').find(x=>x.id===s[3])||{}).n||'column'} → ${sh(op.n)}`;
   if(c==='cl'&&s[2]==='d')return (op.n?'Ticked ':'Unticked ')+q(nm);
@@ -787,7 +787,7 @@ const CK=(()=>{
  return {pub,clean,apply,diff,label}})();
 
 
-const PRESETS={simple:{n:'Simple',c:['To do','Doing','Done'],tabs:['board']},launch:{n:'Event launch',c:['Ideas','Planning','In progress','Review','Done'],tabs:['board','check','tl','dig','con','notes'],ld:'Launch date',ev:'Launch'},digital:{n:'Digital timeline',c:[],tabs:['tl','notes'],ld:'End date',ev:'End'},campaign:{n:'Ad campaign',c:['Brief','Creative','Build','Live','Reporting','Done'],tabs:['board'],hide:1},venue:{n:'Venue launch',c:[],tabs:['check','tl','dig','con','notes'],ld:'Launch date',ev:'Launch'},festival:{n:'Festival',c:[],tabs:['check','tl','dig','con','notes'],ld:'Festival date',ev:'Festival'}};
+const PRESETS={simple:{n:'Simple',c:['To do','Doing','Done'],tabs:['board']},launch:{n:'Event launch',c:['Ideas','Planning','In progress','Review','Done'],tabs:['board','check','tl','dig','con','notes'],ld:'Launch date',ev:'Launch'},digital:{n:'Ad spend budget',c:[],tabs:['tl','notes'],ld:'End date',ev:'End'},campaign:{n:'Ad campaign',c:['Brief','Creative','Build','Live','Reporting','Done'],tabs:['board'],hide:1},venue:{n:'Venue launch',c:[],tabs:['check','tl','dig','con','notes'],ld:'Launch date',ev:'Launch'},festival:{n:'Festival',c:[],tabs:['check','tl','dig','con','notes'],ld:'Festival date',ev:'Festival'}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hex=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:'#8b8b94';
 const day=(o=0,b)=>{const d=b?new Date(b+'T12:00'):new Date();d.setDate(d.getDate()+o);return d.toLocaleDateString('en-CA')};
@@ -987,7 +987,7 @@ function ptlD(p){
 const dgLane=tl=>(tl.lanes||[]).find(l=>/digital\s*activation/i.test(l.n))||(tl.lanes||[]).find(l=>/digital/i.test(l.n)&&!/media/i.test(l.n));
 function ptlV(p){
  const tl=pTlInit(p);
- if(!tl.ld)return `<div class="empty pempty"><p>Set the ${ldLbl(p).toLowerCase()} and the digital timeline builds a column for every week up to it.</p>${ro?'':ldPill(null,'pjld','Pick '+ldLbl(p).toLowerCase())}</div>`;
+ if(!tl.ld)return `<div class="empty pempty"><p>Set the ${ldLbl(p).toLowerCase()} and the ad spend budget builds a column for every week up to it.</p>${ro?'':ldPill(null,'pjld','Pick '+ldLbl(p).toLowerCase())}</div>`;
  const x=dgCtx(p),{W,cw,s,act}=x,L=dgLane(tl),bud=w=>L?s.cell(L.id,w):0,bt=W.reduce((t,w)=>t+bud(w),0),ba=W.reduce((t,w)=>t+act('dig',w),0),past=W.filter(w=>w<cw).reduce((t,w)=>t+bud(w),0);
  const cell=w=>{const ck=s.ck.wk[L.id]?.[w]||0;return `<label class="bc2${x.cls(w)}"><span>£</span><input id="dg-b-${L.id}-${w}" data-pf="lb" data-r="${L.id}" data-wk="${w}" inputmode="decimal" value="${esc(tl.lb[L.id]?.[w]||'')}" placeholder="0" autocomplete="off" aria-label="Digital activation budget w/c ${dShort(w)}"${ro?' readonly':''}>${ck?`<small class="dgck" title="From the checklist">+${money(ck)}</small>`:''}</label>`};
  return `${dgBar(x,[`<div class="tlc"><small>${esc(ldLbl(p))}</small>${ro?`<b>${fmt(tl.ld)}</b>`:ldPill(tl.ld,'pjld','Pick date')}</div>`,dgCount(x),
@@ -1071,7 +1071,7 @@ function render(){
  const d=p.cl.filter(r=>r.d).length;
  ui.innerHTML=`<div class="wrap"><header class="top">${LOGO}<span class="sync" aria-live="polite">${esc(state)}</span></header>
  <div class="phead" style="--c:${hex(p.c)}"><div class="pht">${p.client?`<p class="eyb">${esc(p.client)}</p>`:''}<h2><i class="dot" style="--c:${hex(p.c)}"></i><input id="pname" class="pname" data-pf="pname" value="${esc(p.name)}" maxlength="80" autocomplete="off" aria-label="Project name"></h2>${p.desc?`<p>${esc(p.desc)}</p>`:''}</div></div>
- ${p.tabs.length>1?`<div class="ptabs"><div class="seg">${p.tabs.map(k=>`<button class="${tab===k?'on':''}" data-a="pjtab" data-v="${k}">${{check:'Checklist',tl:'Timeline',dig:'Digital timeline'}[k]}${k==='check'?` <small>${d}/${p.cl.length}</small>`:''}</button>`).join('')}</div></div>`:''}
+ ${p.tabs.length>1?`<div class="ptabs"><div class="seg">${p.tabs.map(k=>`<button class="${tab===k?'on':''}" data-a="pjtab" data-v="${k}">${{check:'Checklist',tl:'Timeline',dig:'Ad spend budget'}[k]}${k==='check'?` <small>${d}/${p.cl.length}</small>`:''}</button>`).join('')}</div></div>`:''}
  ${tab==='tl'?(p.type==='digital'?ptlD(p):ptl(p)):tab==='dig'?ptlV(p):pcheck(p)}</div>${pEdit?pBlkSheet():''}${cal?calHTML():''}${toast?`<div class="toast" role="status">${esc(toast.m)}${toast.u?'<button data-a="undo">Undo</button>':''}</div>`:''}`;
  if(fid){const el=document.getElementById(fid);if(el&&el!==document.activeElement){el.focus({preventScroll:true});if(sel&&el.setSelectionRange)try{el.setSelectionRange(sel[0],sel[1])}catch(e){}}}
  popIn=false;calIn=false;pTlAfter()}
