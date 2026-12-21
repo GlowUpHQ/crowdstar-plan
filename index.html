@@ -712,6 +712,11 @@ body::before{animation:none}
 .tlb.tbsrc{opacity:.3}.tbhov{background:rgba(210,255,0,.07)!important;box-shadow:inset 0 0 0 1.5px rgba(210,255,0,.55)}
 .okv{color:#5cffd0!important;font-style:normal}.tlc span em{font-style:normal;font-weight:700}.tlc span em.ov2{color:#ffb347}.dgsep{padding-left:16px;border-left:1px solid rgba(255,255,255,.12)}
 .dgatd{line-height:1.25;text-align:right}.dgatd b{color:var(--ink)}
+.dgl{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;width:100%}.dgl>span{font:inherit}
+.tlr>.lb .dgl small{margin-left:0!important;font:600 11px "Wix Madefor Text",sans-serif;color:var(--dim);text-transform:none;letter-spacing:0;white-space:nowrap}.dgl small b{color:var(--ink);font-weight:800}.dgl small b.dgov{color:#ffb347}
+.dgpb{display:block;width:100%;max-width:150px;height:3px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:2px}.dgpb u{display:block;height:100%;background:#5cffd0;border-radius:3px}.dgpb u.dgov{background:#ffb347}
+.dgb>.lb,.dga>.lb{padding-block:6px!important}
+.dgt>.lb{padding-block:6px!important}
 </style></head><body><div id="app"></div><script>window.CS_API="https://script.google.com/macros/s/AKfycbz0Jx6Mr_A12r8FCHjJ8chZ4j0AUvtXBYeb218PWOKKECPCmbA62zy86farV7Rap3Oh/exec";(()=>{
 /*CLIENTLINK rules: the only things a client link can see or change*/
 const CK=(()=>{
@@ -947,8 +952,8 @@ function dgSection(x,o){const {W,N,cw,MO,cls,lab,act}=x;
   <div class="lfg">${B.map(({b:y,a,z})=>`<button class="tlb" style="grid-column:${a+1}/${z+2}" data-a="pjbedit" data-v="${y.id}" data-pt="${esc(y.t||'Untitled')}" data-pm="${esc((o.n?o.n+' · ':'')+l.n)}" data-pc="${hex(l.c)}">${esc(y.t||'Untitled')}</button>`).join('')}</div></div></div>`}).join('');
  const ba=W.reduce((t,w)=>t+act(o.key,w),0);
  return `${o.hdr||''}${rows}${ro?'':`<div class="tlr addl dgadd">${lab(`<button class="lnadd" data-a="pjdlnadd" data-v="${o.key}">+ Add row</button>`)}</div>`}
- ${o.budCell?`<div class="tlr dgb" style="--c:${hex(o.c)}">${lab(`Weekly budget<small>${o.budLbl||''}</small>`)}${W.map(w=>o.budCell(w)).join('')}</div>`:''}
- <div class="tlr dga" style="--c:${hex(o.c)}">${lab(`Actual spend<small class="dgatd"><b>${money(ba)}</b> / ${money(W.filter(w=>w<cw).reduce((t,w)=>t+o.bud(w),0))}<br>budget to date</small>`)}${W.map(w=>w<cw?`<label class="bc2${cls(w)}${o.bud(w)&&act(o.key,w)>o.bud(w)?' dgo':''}"><span>£</span><input id="dg-a-${o.key}-${w}" data-pf="act" data-r="${o.key}" data-wk="${w}" inputmode="decimal" value="${esc(x.tl.act[o.key]?.[w]||'')}" placeholder="–" autocomplete="off" aria-label="${esc(o.n||'')} actual spend w/c ${dShort(w)}"${ro||ACTRO?' readonly':''}></label>`:`<div class="bc2 dgx${cls(w)}" title="Fill in once this week has gone"></div>`).join('')}</div>
+ ${o.budCell?`<div class="tlr dgb" style="--c:${hex(o.c)}">${lab(`<span class="dgl"><span>Weekly budget</span><small>${o.budLbl||''}</small></span>`)}${W.map(w=>o.budCell(w)).join('')}</div>`:''}
+ <div class="tlr dga" style="--c:${hex(o.c)}">${(()=>{const bp=W.filter(w=>w<cw).reduce((t,w)=>t+o.bud(w),0),pc=bp?Math.min(100,Math.round(ba/bp*100)):0;return lab(`<span class="dgl"><span>Actual spend</span><small><b class="${ba>bp&&bp?'dgov':''}">${money(ba)}</b> of ${money(bp)} to date</small>${bp?`<i class="dgpb"><u class="${ba>bp?'dgov':''}" style="width:${pc}%"></u></i>`:''}</span>`)})()}${W.map(w=>w<cw?`<label class="bc2${cls(w)}${o.bud(w)&&act(o.key,w)>o.bud(w)?' dgo':''}"><span>£</span><input id="dg-a-${o.key}-${w}" data-pf="act" data-r="${o.key}" data-wk="${w}" inputmode="decimal" value="${esc(x.tl.act[o.key]?.[w]||'')}" placeholder="–" autocomplete="off" aria-label="${esc(o.n||'')} actual spend w/c ${dShort(w)}"${ro||ACTRO?' readonly':''}></label>`:`<div class="bc2 dgx${cls(w)}" title="Fill in once this week has gone"></div>`).join('')}</div>
  <div class="tlr mt dgm">${lab(`<small>Month totals</small>`)}${MO.map(m=>{const ws=W.filter(w=>w.slice(0,7)===m.k),pl=ws.reduce((t,w)=>t+o.bud(w),0),ac=ws.reduce((t,w)=>t+act(o.key,w),0);return `<div class="mc" style="grid-column:span ${m.n}">${money(pl)}${ws.some(w=>w<cw)?`<small>${money(ac)} actual</small>`:''}</div>`}).join('')}</div>`}
 const dgInp=(x,lane,w,nm)=>`<label class="bc2${x.cls(w)}"><span>£</span><input id="dg-b-${lane}-${w}" data-pf="lb" data-r="${lane}" data-wk="${w}" inputmode="decimal" value="${esc(x.tl.lb[lane]?.[w]||'')}" placeholder="0" autocomplete="off" aria-label="${esc(nm)} budget w/c ${dShort(w)}"${ro?' readonly':''}></label>`;
 const dgVs=(b,a)=>{const d=a-b;return Math.abs(d)<0.005?'<em>On budget</em>':`<em class="${d>0?'ov2':'okv'}">${money(Math.abs(d))} ${d>0?'over':'under'}</em>`};
@@ -973,9 +978,9 @@ function ptlD(p){
  <div class="tlx" style="--n:${x.N}">${dgHead(x,'END')}
  ${brands}
  ${ro?'':`<div class="tlr addl">${lab('<button class="lnadd" data-a="pjbradd">+ Add brand</button>')}</div>`}
- ${tl.brands.length?`<div class="tlr bg dgt">${lab(`Total budget${cap?`<small>${money(cap)} max</small>`:''}`)}${W.map(w=>`<div class="bc2 ro2${cls(w)}">${s.wt[w]?money(s.wt[w]):'–'}</div>`).join('')}</div>
- <div class="tlr bg dgt">${lab(`Total actual`)}${W.map(w=>`<div class="bc2 ro2${cls(w)}">${w<cw?(AW[w]?money(AW[w]):'–'):''}</div>`).join('')}</div>
- <div class="tlr mt">${lab(`<b>${money(s.all)}</b><small>total · ${money(actAll)} actual</small>`)}${MO.map(m=>{const ws=W.filter(w=>w.slice(0,7)===m.k);return `<div class="mc" style="grid-column:span ${m.n}">${money(ws.reduce((t,w)=>t+s.wt[w],0))}${ws.some(w=>w<cw)?`<small>${money(ws.reduce((t,w)=>t+(AW[w]||0),0))} actual</small>`:''}</div>`}).join('')}</div>`:''}
+ ${tl.brands.length?`<div class="tlr bg dgt">${lab(`<span class="dgl"><span>Total budget</span><small>${money(s.all)}${cap?` of ${money(cap)} max`:''}</small></span>`)}${W.map(w=>`<div class="bc2 ro2${cls(w)}">${s.wt[w]?money(s.wt[w]):'–'}</div>`).join('')}</div>
+ <div class="tlr bg dgt">${lab(`<span class="dgl"><span>Total actual</span><small><b class="${actAll>s.past&&s.past?'dgov':''}">${money(actAll)}</b> of ${money(s.past)} to date</small>${s.past?`<i class="dgpb"><u class="${actAll>s.past?'dgov':''}" style="width:${Math.min(100,Math.round(actAll/s.past*100))}%"></u></i>`:''}</span>`)}${W.map(w=>`<div class="bc2 ro2${cls(w)}">${w<cw?(AW[w]?money(AW[w]):'–'):''}</div>`).join('')}</div>
+ <div class="tlr mt">${lab(`<small>Month totals</small>`)}${MO.map(m=>{const ws=W.filter(w=>w.slice(0,7)===m.k);return `<div class="mc" style="grid-column:span ${m.n}">${money(ws.reduce((t,w)=>t+s.wt[w],0))}${ws.some(w=>w<cw)?`<small>${money(ws.reduce((t,w)=>t+(AW[w]||0),0))} actual</small>`:''}</div>`}).join('')}</div>`:''}
  </div>`;
 }
 /*Venue launch / festival: Digital timeline tab, budget comes from the Digital Activation section*/
