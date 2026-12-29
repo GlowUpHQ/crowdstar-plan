@@ -780,6 +780,38 @@ body::before{animation:none}
 .tur td.c{vertical-align:middle}.tur td.lb{padding:7px 10px;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--dim);text-align:left;background:#101313;white-space:nowrap}
 .tur td.trnw{background:rgba(210,255,0,.05)}.tur tbody.pst .tre,.tur tbody.pst td.c{opacity:.65}
 @media(max-width:820px){.tur .tre{min-width:118px}}
+.rpwk{padding-bottom:4px}.rpsec{margin:0 0 26px}
+.rpsec>h3{margin:14px 0 2px;font:900 16px/1.2 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;color:#d2ff00}
+.rpd{margin:0 0 12px;font-size:12px;color:var(--mute)}
+.rph4{margin:18px 0 8px;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.rpk{flex-wrap:wrap;overflow:visible}.rpk .tlc{flex:1 1 150px}
+.rptx{overflow-x:auto;border:1px solid rgba(210,255,0,.16);border-radius:14px;background:#0c0e0e}
+.rpt{border-collapse:collapse;min-width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+.rpt th,.rpt td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap;text-align:right}
+.rpt th{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#d2ff00;background:#121515;vertical-align:bottom}
+.rpt td{color:var(--ink)}.rpt th:first-child,.rpt td:first-child{text-align:left;font-weight:600}
+.rpt tbody tr:last-child td{border-bottom:0}.rpt tr.tot td{font-weight:700;background:rgba(210,255,0,.05)}
+.rp-up,.rp-on{color:#d2ff00}.rp-dn{color:#ff8a7a}.rp-off,.rp-muted{color:var(--mute)}
+.rpcre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:640px}
+.rpcc{border-radius:14px;overflow:hidden;background:#0f1111;border:1px solid rgba(255,255,255,.07)}
+.rpcc img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#151818}
+.rpcc>div{padding:9px 11px 11px;display:grid;gap:2px}.rpcc b{font-size:12.5px;line-height:1.3}.rpcc em{font-style:normal;font-weight:700;font-size:13px;color:#d2ff00}.rpcc span{font-size:11.5px;color:var(--mute)}
+.rpbars{border-radius:14px;background:#0f1111;border:1px solid rgba(255,255,255,.07);padding:12px 14px;display:grid;gap:7px}
+.rpbr{display:grid;grid-template-columns:78px 1fr 1fr;gap:10px;align-items:center;font-size:12px}
+.rpbr>b small{display:block;font-weight:500;font-size:10.5px;color:var(--dim)}
+.rpbh{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#d2ff00}
+.rpbb{display:flex;align-items:center;gap:7px;height:20px}
+.rpbb i{flex:none;height:100%;max-width:calc(100% - 92px);min-width:2px;border-radius:5px;background:#d2ff00}.rpbb.b i{background:#5cffd0}
+.rpbb span{font-size:11.5px;font-weight:600;color:var(--mute);white-space:nowrap}
+.rpleg{margin:4px 0 0;font-size:11.5px;color:var(--mute)}.rpleg i{display:inline-block;width:9px;height:9px;border-radius:3px;background:#d2ff00;margin:0 5px 0 0}.rpleg i.b{background:#5cffd0;margin-left:12px}
+.rpsp{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.rpsee{margin-top:16px;border-radius:14px;background:#0f1111;border:1px solid rgba(255,255,255,.07);border-left:3px solid #d2ff00;padding:13px 16px}
+.rpsp .rpsee{margin-top:0}
+.rpsee h4{margin:0 0 8px;font:900 13px/1.2 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase}
+.rpsee ul{margin:0;padding:0 0 0 18px;display:grid;gap:6px}.rpsee li,.rpsee p{font-size:13.5px;line-height:1.5;color:var(--mute)}.rpsee p{margin:0}.rpsee b{color:var(--ink)}
+.rpsee dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:5px 14px;font-size:13px}.rpsee dt{color:var(--mute)}.rpsee dd{margin:0;font-weight:700;text-align:right}
+.rpflag{margin:10px 0 0!important;padding:8px 11px;border-radius:9px;background:#d2ff00;color:#0a0b0b!important;font-weight:700}
+@media(max-width:560px){.rpcre{gap:6px}.rpcc>div{padding:7px 8px 9px}.rpcc b{font-size:11.5px}.rpbr{grid-template-columns:58px 1fr 1fr;gap:7px}.rpbb i{max-width:calc(100% - 70px)}.rpbb span{font-size:10.5px}.rpk .tlc{flex:1 1 130px;min-width:0}}
 </style></head><body><div id="app"></div><script>window.CS_API="https://script.google.com/macros/s/AKfycbz0Jx6Mr_A12r8FCHjJ8chZ4j0AUvtXBYeb218PWOKKECPCmbA62zy86farV7Rap3Oh/exec";(()=>{
 /*CLIENTLINK rules: the only things a client link can see or change*/
 const CK=(()=>{
@@ -1106,9 +1138,9 @@ function setState(t){state=t;const e=ui.querySelector('.sync');if(e)e.textConten
 const uiBusy=()=>!!(pEdit||cal||document.activeElement&&ui.contains(document.activeElement)&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
 function take(doc){/* server copy + anything typed since = what we show */
  const p=copy(doc);for(const o of queue){const c=CK.clean(o);if(c)CK.apply(p,c)}
- sent=CK.pub(p,p.client);const old=proj(curP);if(old&&JSON.stringify(CK.pub(old,old.client))===JSON.stringify(sent)&&JSON.stringify([old.xmt||null,old.xsp||null,old.xtr||null,old.xonly||0])===JSON.stringify([p.xmt||null,p.xsp||null,p.xtr||null,p.xonly||0]))return;
+ sent=CK.pub(p,p.client);const old=proj(curP);if(old&&JSON.stringify(CK.pub(old,old.client))===JSON.stringify(sent)&&JSON.stringify([old.xmt||null,old.xsp||null,old.xtr||null,old.xrp||null,old.xonly||0])===JSON.stringify([p.xmt||null,p.xsp||null,p.xtr||null,p.xrp||null,p.xonly||0]))return;
  if(uiBusy()&&old){late=p;return}late=null;put(p)}
-let late=null,lastName='';function put(p){lastName=p.name;p.tabs=p.xonly?[]:Array.isArray(p.tabs)&&p.tabs.length?['check','tl','dig'].filter(k=>p.tabs.includes(k)):p.type==='digital'?['tl']:['check','tl'];if(p.xtr&&typeof p.xtr==='object')p.tabs.push('tour');if(p.xsp&&typeof p.xsp==='object')p.tabs.push('sp');if(p.xmt&&typeof p.xmt==='object')p.tabs.push('mt');{const ak=p.type==='digital'?'tl':'dig',ai=p.tabs.indexOf(ak),mi=p.tabs.indexOf('mt');if(ai>=0&&mi>=0){p.tabs[ai]='mt';p.tabs[mi]=ak}}if(!p.tabs.length)p.tabs=['none'];if(!p.tabs.includes(tab))tab=p.tabs[0];p.cards=[];p.cols=[];S.projects=[p];curP=p.id;document.title=p.name+' · Crowdstar plan';pTlInit(p);render()}
+let late=null,lastName='';function put(p){lastName=p.name;p.tabs=p.xonly?[]:Array.isArray(p.tabs)&&p.tabs.length?['check','tl','dig'].filter(k=>p.tabs.includes(k)):p.type==='digital'?['tl']:['check','tl'];if(p.xtr&&typeof p.xtr==='object')p.tabs.push('tour');if(p.xsp&&typeof p.xsp==='object')p.tabs.push('sp');if(p.xmt&&typeof p.xmt==='object')p.tabs.push('mt');if(p.xrp&&typeof p.xrp==='object')p.tabs.push('rp');{const ak=p.type==='digital'?'tl':'dig',ai=p.tabs.indexOf(ak),mi=p.tabs.indexOf('mt');if(ai>=0&&mi>=0){p.tabs[ai]='mt';p.tabs[mi]=ak}}if(!p.tabs.length)p.tabs=['none'];if(!p.tabs.includes(tab))tab=p.tabs[0];p.cards=[];p.cols=[];S.projects=[p];curP=p.id;document.title=p.name+' · Crowdstar plan';pTlInit(p);render()}
 setInterval(()=>{if(late&&!uiBusy()&&!queue.length&&!flight){const p=late;late=null;put(p)}},600);
 let sT=null;function save(){const p=proj(curP);if(!p||ro)return;const now=CK.pub(p,p.client),ops=CK.diff(sent,now);if(!ops.length)return;sent=now;late=null;for(const o of ops){const i=queue.findIndex(x=>x.p===o.p&&o.p.split('/').length>2);if(i>=0)queue.splice(i,1);queue.push(o)}setState('Saving…');clearTimeout(sT);sT=setTimeout(send,600)}
 const pSaveSoon=()=>{clearTimeout(tm);tm=setTimeout(save,700)};
@@ -1133,6 +1165,31 @@ function cpMt(p){const X=p.xmt;if(!X||!Array.isArray(X.b)||!X.b.length)return '<
  return (X.b.length>1?`<nav class="chips" aria-label="Brand">${X.b.map((q,j)=>`<button class="chip${j===i?' on':''}" data-a="xb" data-v="${j}">${esc(q.n)}</button>`).join('')}</nav>`:'')
  +`<div class="tlbar">${(b.tiles||[]).map((t,j)=>`<div class="tlc${j?'':' hi'}"><small>${esc(t[0])}</small><b>${esc(t[1])}</b>${t[2]?`<span>${esc(t[2])}</span>`:''}</div>`).join('')}</div>`
  +`<div class="trkx"><table class="trk"><thead><tr><th class="wk">Week</th>${C.map(c=>`<th${c[2]===2?' class="k"':''}>${c[0]?`<small>${esc(c[0])}</small>`:''}${esc(c[1])}</th>`).join('')}</tr></thead><tbody>${(b.rows||[]).map(r=>`<tr class="${['all','mo','now'].includes(r[0])?r[0]:''}"><th class="wk" scope="row">${esc(r[1])}${r[0]==='now'?'<em>This week</em>':''}</th>${r.slice(2).map((v,j)=>`<td class="c${C[j]&&C[j][2]===2?'':' v'}">${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="hint trkl">Updated by Crowdstar every Monday. View only.</p>`}
+/*REPORTS: the brand pages of Crowdstar's ad reports (no cover, no full overview), newest first, tabbed by brand. View only; shown only when Crowdstar switched it on*/
+let xRB='',xRR=0;
+const rx=s=>esc(s).replace(/&lt;(\/?)(b|i|small)&gt;/g,'<$1$2>').replace(/&lt;br&gt;/g,'<br>').replace(/&lt;span class=&quot;(up|dn|on|off|muted)&quot;&gt;/g,'<span class="rp-$1">').replace(/&lt;\/span&gt;/g,'</span>');
+const rpNum=v=>{const n=+v;return isFinite(n)&&n>0?n:0},rpArr=v=>Array.isArray(v)?v:[];
+const rpImg=u=>typeof u==='string'&&/^data:image\/(jpeg|png);base64,[A-Za-z0-9+\/=]+$/.test(u)?u:'';
+function rpBars(rows,nameOf,cols,legend){const R=rpArr(rows),ma=Math.max(...R.map(r=>rpNum(r.a)),0)||1,mb=Math.max(...R.map(r=>rpNum(r.b)),0)||1,bar=(v,m,l,c)=>`<div class="rpbb${c}"><i style="width:${(rpNum(v)/m*100).toFixed(1)}%"></i><span>${rx(l??v)}</span></div>`;
+ return `<div class="rpbars">${cols?`<div class="rpbr rpbh">${cols.slice(0,3).map(c=>`<span>${rx(c)}</span>`).join('')}</div>`:''}${R.map(r=>`<div class="rpbr"><b>${nameOf(r)}</b>${bar(r.a,ma,r.a_label,'')}${bar(r.b,mb,r.b_label,' b')}</div>`).join('')}${legend?`<p class="rpleg"><i></i>${rx(legend[0])} <i class="b"></i>${rx(legend[1])}</p>`:''}</div>`}
+const RPB={
+ kpis:b=>`<div class="tlbar rpk">${rpArr(b.items).map((k,j)=>`<div class="tlc${j?'':' hi'}"><small>${rx(k[0])}</small><b>${rx(k[1])}</b>${k[2]?`<span>${rx(k[2])}</span>`:''}</div>`).join('')}</div>`,
+ table:b=>{const row=(r,c)=>`<tr${c}>${rpArr(r).map(v=>`<td>${rx(v)}</td>`).join('')}</tr>`;return `${b.title?`<h4 class="rph4">${rx(b.title)}</h4>`:''}<div class="rptx"><table class="rpt"><thead><tr>${rpArr(b.cols).map(c=>`<th>${rx(c)}</th>`).join('')}</tr></thead><tbody>${rpArr(b.rows).map(r=>row(r,'')).join('')}${b.total?row(b.total,' class="tot"'):''}</tbody></table></div>`},
+ creatives:b=>`<h4 class="rph4">${rx(b.title||'Top creatives')}</h4><div class="rpcre">${rpArr(b.cards).slice(0,3).map(c=>`<div class="rpcc">${rpImg(c.img)?`<img src="${rpImg(c.img)}" alt="" loading="lazy">`:''}<div><b>${rx(c.name)}</b><em>${rx(c.result)}</em>${c.stat?`<span>${rx(c.stat)}</span>`:''}</div></div>`).join('')}</div>`,
+ daily:b=>`<h4 class="rph4">${rx(b.title||'Daily')}</h4>`+rpBars(b.rows,r=>`${rx(r.day)}${r.sub?`<small>${rx(r.sub)}</small>`:''}`,rpArr(b.cols).length?b.cols:['Day','Spend','Results']),
+ bars:b=>`<h4 class="rph4">${rx(b.title||'')}</h4>`+rpBars(b.rows,r=>rx(r.name),null,[b.a_name||'Spend',b.b_name||'Results']),
+ split:b=>{const side=q=>q?`<div class="rpsee"><h4>${rx(q.title)}</h4><dl>${rpArr(q.rows).map(r=>`<dt>${rx(r[0])}</dt><dd>${rx(r[1])}</dd>`).join('')}</dl></div>`:'';return `${b.title?`<h4 class="rph4">${rx(b.title)}</h4>`:''}<div class="rpsp">${side(b.left)}${side(b.right)}</div>`},
+ cards:b=>`<div class="rpsp">${rpArr(b.items).map(c=>`<div class="rpsee"><h4>${rx(c.title)}</h4><p>${rx(c.text)}</p></div>`).join('')}</div>`,
+ see:b=>`<div class="rpsee"><h4>${rx(b.title||'What we’re seeing')}</h4><ul>${rpArr(b.items).map(i=>`<li>${rx(i)}</li>`).join('')}</ul>${b.flag?`<p class="rpflag">⚑ ${rx(b.flag)}</p>`:''}</div>`};
+function cpRp(p){const R=rpArr(p.xrp&&p.xrp.r).filter(r=>r&&rpArr(r.b).length);
+ if(!R.length)return '<div class="empty pempty"><p>No reports yet. They show up here when Crowdstar makes the next one.</p></div>';
+ const B=[];for(const r of R)for(const g of r.b)if(g&&g.n&&!B.includes(g.n))B.push(g.n);
+ const bn=B.includes(xRB)?xRB:B[0],L=R.filter(r=>r.b.some(g=>g&&g.n===bn)),i=Math.max(0,Math.min(xRR,L.length-1)),r=L[i],g=r.b.find(g=>g&&g.n===bn);
+ return (B.length>1?`<nav class="chips" aria-label="Brand">${B.map(n=>`<button class="chip${n===bn?' on':''}" data-a="xrb" data-v="${esc(n)}">${esc(n)}</button>`).join('')}</nav>`:'')
+ +`<div class="trkh"><div class="trkn"><small>Ad report${r.t?' · '+esc(r.t):''}</small><b>${esc(bn)}</b></div></div>`
+ +(L.length>1?`<nav class="chips rpwk" aria-label="Report">${L.map((q,j)=>`<button class="chip${j===i?' on':''}" data-a="xrr" data-v="${j}">${esc(q.t||'Report '+(L.length-j))}</button>`).join('')}</nav>`:'')
+ +rpArr(g.pages).map(pg=>`<section class="rpsec"><h3>${esc(pg.h2||'')}</h3>${pg.dates?`<p class="rpd">${rx(pg.dates)}</p>`:''}${rpArr(pg.blocks).map(b=>b&&RPB[b.type]?RPB[b.type](b):'').join('')}</section>`).join('')
+ +'<p class="hint trkl">Made by Crowdstar. Crowdstar campaigns only. View only.</p>'}
 function cpSp(p){const X=p.xsp||{},A=(Array.isArray(X.p)?X.p:[]).filter(q=>q&&/^\d{4}-\d{2}-\d{2}$/.test(q.d||'')),B=[...new Set(A.map(q=>q.b).filter(Boolean))],sel=B.includes(xS)?xS:'',P=A.filter(q=>!sel||q.b===sel);
  const m=/^\d{4}-\d{2}$/.test(xM)?xM:T0.slice(0,7),first=m+'-01',many=B.length>1;
  const chips=many?`<nav class="chips" aria-label="Brand"><button class="chip${!sel?' on':''}" data-a="xsb" data-v="">All brands</button>${B.map(n=>`<button class="chip${sel===n?' on':''}" data-a="xsb" data-v="${esc(n)}">${esc(n)}</button>`).join('')}</nav>`:'';
@@ -1154,7 +1211,7 @@ function cpTr(p){const X=p.xtr;if(!X||!Array.isArray(X.b)||!X.b.length)return '<
  const rows=E.map(e=>{const v=e.v||[],c=(j,k)=>`<td class="c${k?' v':''}" rowspan="3">${esc(v[j]||'–')}</td>`;
   return `<tbody class="${e.past?'pst':''}"><tr><th class="wk tre" rowspan="3" scope="rowgroup"><span>${esc(e.d||'Date to come')}</span><b>${esc(e.loc||'')}</b></th>${c(0)}${c(1)}${c(2)}${c(3)}<td class="c" rowspan="3">${st(e.st)}</td>${[4,5,6,7,8].map(j=>c(j)).join('')}${[9,10,11].map(j=>c(j,1)).join('')}${c(12)}${c(13,1)}${[14,15,16].map(j=>c(j)).join('')}<td class="lb">Total sales</td>${wk(e.s)}</tr><tr><td class="lb">Weekly revenue</td>${wk(e.r)}</tr><tr><td class="lb">Weekly spend</td>${wk(e.sp)}</tr></tbody>`}).join('');
  return chips+tiles+key+`<div class="trkx"><table class="trk tur"><thead><tr class="g"><th class="wk">Event</th><th colspan="4">Event details</th><th>Status</th><th colspan="8">Revenue and spend</th><th colspan="5">Ticket sales</th><th colspan="${W.length+1}">Week by week</th></tr><tr><th class="wk">Date &amp; location</th><th>Days until event</th><th>Event format</th><th>Travel radius</th><th>Ticket platform</th><th>How it’s doing</th><th>Total budget</th><th><small>Last 7 days</small>Daily spend</th><th><small>Last 7 days</small>Spend</th><th><small>Last 7 days</small>Revenue</th><th><small>Last 7 days</small>ROAS</th><th class="k">ROAS to date</th><th class="k">Spent to date</th><th class="k">Revenue to date</th><th>Target</th><th class="k">Total</th><th>Remaining</th><th><small>Previous</small>Weekly total</th><th><small>Most recent</small>Weekly sales</th><th></th>${W.map((w,j)=>`<th class="${j===X.now?'trnw':''}">${j===X.now?'<small>This week</small>':''}${esc(w)}</th>`).join('')}</tr></thead>${rows}</table></div><p class="hint trkl">Total sales is the running total of tickets sold by that week. Kept up to date by Crowdstar. View only.</p>`}
-function xAct(a,v){if(a==='xb'){xB=+v||0}else if(a==='xt'){xT=+v||0}else if(a==='xsb'){xS=v||''}else if(a==='xmnow'){xM=''}else{const m=/^\d{4}-\d{2}$/.test(xM)?xM:T0.slice(0,7),d=new Date(m+'-15T12:00');d.setMonth(d.getMonth()+(a==='xmnext'?1:-1));xM=d.toLocaleDateString('en-CA').slice(0,7)}render()}
+function xAct(a,v){if(a==='xrb'){xRB=v||'';xRR=0}else if(a==='xrr'){xRR=+v||0}else if(a==='xb'){xB=+v||0}else if(a==='xt'){xT=+v||0}else if(a==='xsb'){xS=v||''}else if(a==='xmnow'){xM=''}else{const m=/^\d{4}-\d{2}$/.test(xM)?xM:T0.slice(0,7),d=new Date(m+'-15T12:00');d.setMonth(d.getMonth()+(a==='xmnext'?1:-1));xM=d.toLocaleDateString('en-CA').slice(0,7)}render()}
 const LOGO='<h1 class="logo"><span class="wm">CROWDSTAR</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1.5c1.2 8 6.5 13.3 14.5 14.5-8 1.2-13.3 6.5-14.5 14.5C14.8 22.5 9.5 17.2 1.5 16 9.5 14.8 14.8 9.5 16 1.5z" fill="#d2ff00"/></svg></h1>';
 function render(){
  if(pEdit&&!pNoSync)pSync();pNoSync=false;
@@ -1164,14 +1221,14 @@ function render(){
  const d=p.cl.filter(r=>r.d).length;
  ui.innerHTML=`<div class="wrap"><header class="top">${LOGO}<span class="sync" aria-live="polite">${esc(state)}</span></header>
  <div class="phead" style="--c:${hex(p.c)}"><div class="pht">${p.client?`<p class="eyb">${esc(p.client)}</p>`:''}<h2><i class="dot" style="--c:${hex(p.c)}"></i><input id="pname" class="pname" data-pf="pname" value="${esc(p.name)}" maxlength="80" autocomplete="off" aria-label="Project name"${p.xonly?' readonly':''}></h2>${p.desc?`<p>${esc(p.desc)}</p>`:''}</div></div>
- ${p.tabs.length>1?`<div class="ptabs"><div class="seg">${p.tabs.map(k=>`<button class="${tab===k?'on':''}" data-a="pjtab" data-v="${k}">${{check:'Checklist',tl:p.type==='digital'?'Ad spend budget':'Timeline',dig:'Ad spend budget',tour:'Ticket sales',sp:'Social planner',mt:'Marketing tracker'}[k]}${k==='check'?` <small>${d}/${p.cl.length}</small>`:''}</button>`).join('')}</div></div>`:''}
- ${tab==='tl'?(p.type==='digital'?ptlD(p):ptl(p)):tab==='dig'?ptlV(p):tab==='sp'?cpSp(p):tab==='mt'?cpMt(p):tab==='tour'?cpTr(p):tab==='none'?'<div class="empty pempty"><p>Nothing has been shared here yet.</p></div>':pcheck(p)}</div>${pEdit?pBlkSheet():''}${cal?calHTML():''}${toast?`<div class="toast" role="status">${esc(toast.m)}${toast.u?'<button data-a="undo">Undo</button>':''}</div>`:''}`;
+ ${p.tabs.length>1?`<div class="ptabs"><div class="seg">${p.tabs.map(k=>`<button class="${tab===k?'on':''}" data-a="pjtab" data-v="${k}">${{check:'Checklist',tl:p.type==='digital'?'Ad spend budget':'Timeline',dig:'Ad spend budget',tour:'Ticket sales',sp:'Social planner',mt:'Marketing tracker',rp:'Ad reports'}[k]}${k==='check'?` <small>${d}/${p.cl.length}</small>`:''}</button>`).join('')}</div></div>`:''}
+ ${tab==='tl'?(p.type==='digital'?ptlD(p):ptl(p)):tab==='dig'?ptlV(p):tab==='sp'?cpSp(p):tab==='mt'?cpMt(p):tab==='rp'?cpRp(p):tab==='tour'?cpTr(p):tab==='none'?'<div class="empty pempty"><p>Nothing has been shared here yet.</p></div>':pcheck(p)}</div>${pEdit?pBlkSheet():''}${cal?calHTML():''}${toast?`<div class="toast" role="status">${esc(toast.m)}${toast.u?'<button data-a="undo">Undo</button>':''}</div>`:''}`;
  if(fid){const el=document.getElementById(fid);if(el&&el!==document.activeElement){el.focus({preventScroll:true});if(sel&&el.setSelectionRange)try{el.setSelectionRange(sel[0],sel[1])}catch(e){}}}
  popIn=false;calIn=false;pTlAfter()}
 function act(a,el){const v=el.dataset.v,p=proj(curP);
  if(a==='retry'){gate='load';render();load(true);return}if(!p)return;
  if(a==='pjtab'){tab=v;render();return}
- if(['xb','xt','xsb','xmprev','xmnext','xmnow'].includes(a)){xAct(a,v);return}
+ if(['xb','xt','xsb','xmprev','xmnext','xmnow','xrb','xrr'].includes(a)){xAct(a,v);return}
  if(a==='undo'){if(toast&&toast.u){toast.u();toast=null;render();save()}return}
  if(a==='cal'){const cur=pCalCur(el.dataset.k),rg=calRange(el.dataset.k);cal={k:el.dataset.k,m:((cur&&!calOut(rg,cur)?cur:rg&&calOut(rg,T0)?rg.a:T0)).slice(0,7)};calIn=true;render();return}
  if(a==='calx'){cal=null;render();return}
